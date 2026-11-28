@@ -1,4 +1,4 @@
-import Image from "next/image";
+import LogoLink from "./LogoLink";
 import Link from "next/link";
 import React from "react";
 
@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="md:w-full min-h-76 mx-auto p-4 bg-muted">
       <div className="grid grid-cols-2 lg:grid-cols-4 px-12 py-8 pb-16 gap-x-40 md:gap-x-56 justify-around border-b">
         <div className="flex flex-col space-y-1 md:ml-16">
-          <Image src="/images/diary-spark-wordmark.png" alt="Logo" width={1152} height={24} className="rounded-lg h-24 w-6xl" />
+          <LogoLink width={1152} height={96} className="h-24 w-6xl rounded-lg" />
           <span className="text-lg font-base font-body">All the logos are the &copy; Copyrigth of the DiarySpark</span>
         </div>
         <div className="flex flex-col gap-y-1.5 space-x-36 mb-6">

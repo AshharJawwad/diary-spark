@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Button } from "./ui/button";
 import {
   Sheet,
@@ -23,7 +24,7 @@ import {
   subscribeRegistration,
   rememberRegistration,
 } from "@/lib/browser-registration.mjs";
-import Image from "next/image";
+import LogoLink from "./LogoLink";
 
 function NavbarAccount({ children, onSignIn, mobile = false }) {
   const { isLoaded, isSignedIn } = useAuth();
@@ -85,8 +86,8 @@ function NavbarAccount({ children, onSignIn, mobile = false }) {
 }
 
 export default function Navbar({ authConfigured = false }) {
-  // Active Tabs
-  const [active, setActive] = useState("Home");
+  // Use the current URL so Back and Forward update the highlighted link.
+  const pathname = usePathname();
   const [sheetOpen, setSheetOpen] = useState(false);
   const closeSheet = useCallback(() => setSheetOpen(false), []);
   const [activeModal, setActiveModal] = useState(null);
@@ -143,41 +144,41 @@ export default function Navbar({ authConfigured = false }) {
   return (
     <nav className="fixed z-10 w-full h-36 md:h-16 items-center">
       <div className="relative flex items-center justify-between lg:justify-around pt-3 pl-3 pb-3 bg-background border-b border-b-gray-200 dark:border-b-gray-800">
-          <Image src="/images/diary-spark-wordmark.png" href="/" alt="diaryspark logo" width={80} height={14} className="w-80 h-14 cursor-pointer" />
+        <LogoLink width={320} height={56} className="h-14 w-80" />
 
         <ul className="hidden lg:flex items-center text-lg gap-8 font-semibold">
           <Link
             href="/"
-            onClick={() => setActive("Home")}
-            className={`${active === "Home" ? "text-primary" : "text-gray-700 hover:text-primary/85 dark:text-gray-200"}`}
+            aria-current={pathname === "/" ? "page" : undefined}
+            className={`${pathname === "/" ? "text-primary" : "text-gray-700 hover:text-primary/85 dark:text-gray-200"}`}
           >
             Home
           </Link>
           <Link
             href="/blog"
-            onClick={() => setActive("Blog")}
-            className={`${active === "Blog" ? "text-primary" : "text-gray-700 hover:text-primary/85 dark:text-gray-200"}`}
+            aria-current={pathname === "/blog" ? "page" : undefined}
+            className={`${pathname === "/blog" ? "text-primary" : "text-gray-700 hover:text-primary/85 dark:text-gray-200"}`}
           >
             Blog
           </Link>
           <Link
             href="/trivia"
-            onClick={() => setActive("Trivia")}
-            className={`${active === "Trivia" ? "text-primary" : "text-gray-700 hover:text-primary/85 dark:text-gray-200"}`}
+            aria-current={pathname === "/trivia" ? "page" : undefined}
+            className={`${pathname === "/trivia" ? "text-primary" : "text-gray-700 hover:text-primary/85 dark:text-gray-200"}`}
           >
             Trivia
           </Link>
           <Link
             href="/quest"
-            onClick={() => setActive("Quest")}
-            className={`${active === "Quest" ? "text-primary" : "text-gray-700 hover:text-primary/85 dark:text-gray-200"}`}
+            aria-current={pathname === "/quest" ? "page" : undefined}
+            className={`${pathname === "/quest" ? "text-primary" : "text-gray-700 hover:text-primary/85 dark:text-gray-200"}`}
           >
             Quest
           </Link>
           <Link
             href="/hubb"
-            onClick={() => setActive("Hubb")}
-            className={`${active === "Hubb" ? "text-primary" : "text-gray-700 hover:text-primary/85 dark:text-gray-200"}`}
+            aria-current={pathname === "/hubb" ? "page" : undefined}
+            className={`${pathname === "/hubb" ? "text-primary" : "text-gray-700 hover:text-primary/85 dark:text-gray-200"}`}
           >
             Hubb
           </Link>
@@ -216,37 +217,37 @@ export default function Navbar({ authConfigured = false }) {
                   {/* Page Tabs */}
                   <div className="flex flex-col items-center text-xl md:text-2xl lg:text-lg gap-5 font-body font-semibold mt-12 border-b pb-8 pt-3 overflow-hidden overflow-y-scroll no-scrollbar">
                     <Link
-                      onClick={() => setActive("Home")}
                       href="/"
-                      className={`w-96 text-center py-2 rounded-lg ${active === "Home" ? "text-primary bg-primary-foreground dark:bg-muted focus:ring focus:ring-violet-300" : "text-gray-700 dark:text-gray-200"}`}
+                      aria-current={pathname === "/" ? "page" : undefined}
+                      className={`w-96 text-center py-2 rounded-lg ${pathname === "/" ? "text-primary bg-primary-foreground dark:bg-muted focus:ring focus:ring-violet-300" : "text-gray-700 dark:text-gray-200"}`}
                     >
                       Home
                     </Link>
                     <Link
-                      onClick={() => setActive("Blog")}
                       href="/blog"
-                      className={`w-96 text-center py-2 rounded-lg ${active === "Blog" ? "text-primary bg-primary-foreground dark:bg-muted focus:ring focus:ring-violet-300" : "text-gray-700 dark:text-gray-200"}`}
+                      aria-current={pathname === "/blog" ? "page" : undefined}
+                      className={`w-96 text-center py-2 rounded-lg ${pathname === "/blog" ? "text-primary bg-primary-foreground dark:bg-muted focus:ring focus:ring-violet-300" : "text-gray-700 dark:text-gray-200"}`}
                     >
                       Blog
                     </Link>
                     <Link
-                      onClick={() => setActive("Trivia")}
                       href="/trivia"
-                      className={`w-96 text-center py-2 rounded-lg ${active === "Trivia" ? "text-primary bg-primary-foreground dark:bg-muted focus:ring focus:ring-violet-300" : "text-gray-700 dark:text-gray-200"}`}
+                      aria-current={pathname === "/trivia" ? "page" : undefined}
+                      className={`w-96 text-center py-2 rounded-lg ${pathname === "/trivia" ? "text-primary bg-primary-foreground dark:bg-muted focus:ring focus:ring-violet-300" : "text-gray-700 dark:text-gray-200"}`}
                     >
                       Trivia
                     </Link>
                     <Link
-                      onClick={() => setActive("Quest")}
                       href="/quest"
-                      className={`w-96 text-center py-2 rounded-lg ${active === "Quest" ? "text-primary bg-primary-foreground dark:bg-muted focus:ring focus:ring-violet-300" : "text-gray-700 dark:text-gray-200"}`}
+                      aria-current={pathname === "/quest" ? "page" : undefined}
+                      className={`w-96 text-center py-2 rounded-lg ${pathname === "/quest" ? "text-primary bg-primary-foreground dark:bg-muted focus:ring focus:ring-violet-300" : "text-gray-700 dark:text-gray-200"}`}
                     >
                       Quest
                     </Link>
                     <Link
-                      onClick={() => setActive("Hub")}
                       href="/hub"
-                      className={`w-96 text-center py-2 rounded-lg ${active === "Hub" ? "text-primary bg-primary-foreground dark:bg-muted focus:ring focus:ring-violet-300" : "text-gray-700 dark:text-gray-200"}`}
+                      aria-current={pathname === "/hub" ? "page" : undefined}
+                      className={`w-96 text-center py-2 rounded-lg ${pathname === "/hub" ? "text-primary bg-primary-foreground dark:bg-muted focus:ring focus:ring-violet-300" : "text-gray-700 dark:text-gray-200"}`}
                     >
                       Hub
                     </Link>

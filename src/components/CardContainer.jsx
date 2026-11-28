@@ -20,7 +20,7 @@ export const CardContainer = () => {
         </div>
 
         {/* Blog Cards area */}
-        <div className="grid grid-cols-1 grid-rows-4 md:grid-cols-4 md:grid-rows-2 mt-3 p-3 gap-3">
+        <div className="grid grid-cols-1 grid-rows-4 md:grid-cols-4 md:grid-rows-2 mt-3 p-3 pl-12 md:pl-0 md:gap-3">
             <BlogCard />
             <BlogCard />
             <BlogCard />
