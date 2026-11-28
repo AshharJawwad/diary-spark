@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Tooltip from "./Tooltip";
 import { useTheme } from "next-themes";
 import { Sun, Moon, Laptop } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -50,6 +51,7 @@ export const ModeToggle = React.forwardRef(function ModeToggle(
     variant = "outline",
     size = "icon",
     showLabel = false,
+    showTooltip = false,
     onClick,
     onKeyDown,
     disabled,
@@ -113,67 +115,69 @@ export const ModeToggle = React.forwardRef(function ModeToggle(
   }
 
   return (
-    <Button
-      ref={ref}
-      variant={variant}
-      size={size}
-      disabled={disabled}
-      onClick={cycleTheme}
-      onKeyDown={handleKeyDown}
-      role="button"
-      aria-label={`Current theme: ${currentConfig.label}. Press to switch to ${nextConfig.label} theme.`}
-      aria-pressed={currentTheme !== "system"}
-      className={cn(
-        "relative overflow-hidden transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer",
-        className,
-      )}
-      {...props}
-    >
-      {/* Light Mode Icon */}
-      <Sun
-        aria-hidden="true"
+    <Tooltip text={showTooltip ? `Mode: ${currentConfig.label}` : undefined}>
+      <Button
+        ref={ref}
+        variant={variant}
+        size={size}
+        disabled={disabled}
+        onClick={cycleTheme}
+        onKeyDown={handleKeyDown}
+        role="button"
+        aria-label={`Current theme: ${currentConfig.label}. Press to switch to ${nextConfig.label} theme.`}
+        aria-pressed={currentTheme !== "system"}
         className={cn(
-          "h-[1.2rem] w-[1.2rem] transition-all duration-300 ease-in-out text-amber-500",
-          currentTheme === "light"
-            ? THEME_CONFIG.light.activeClasses
-            : THEME_CONFIG.light.inactiveClasses,
+          "relative overflow-hidden transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer",
+          className,
         )}
-      />
+        {...props}
+      >
+        {/* Light Mode Icon */}
+        <Sun
+          aria-hidden="true"
+          className={cn(
+            "h-[1.2rem] w-[1.2rem] transition-all duration-300 ease-in-out text-amber-500",
+            currentTheme === "light"
+              ? THEME_CONFIG.light.activeClasses
+              : THEME_CONFIG.light.inactiveClasses,
+          )}
+        />
 
-      {/* Dark Mode Icon */}
-      <Moon
-        aria-hidden="true"
-        className={cn(
-          "h-[1.2rem] w-[1.2rem] transition-all duration-300 ease-in-out text-blue-500",
-          currentTheme === "dark"
-            ? THEME_CONFIG.dark.activeClasses
-            : THEME_CONFIG.dark.inactiveClasses,
+        {/* Dark Mode Icon */}
+        <Moon
+          aria-hidden="true"
+          className={cn(
+            "h-[1.2rem] w-[1.2rem] transition-all duration-300 ease-in-out text-blue-500",
+            currentTheme === "dark"
+              ? THEME_CONFIG.dark.activeClasses
+              : THEME_CONFIG.dark.inactiveClasses,
+          )}
+        />
+
+        {/* System Mode Icon */}
+        <Laptop
+          aria-hidden="true"
+          className={cn(
+            "h-[1.2rem] w-[1.2rem] transition-all duration-300 ease-in-out text-green-500",
+            currentTheme === "system"
+              ? THEME_CONFIG.system.activeClasses
+              : THEME_CONFIG.system.inactiveClasses,
+          )}
+        />
+
+        {/* Optional visible text label for menus or settings bars */}
+        {showLabel && (
+          <span className="ml-2 font-medium capitalize">
+            {currentConfig.label}
+          </span>
         )}
-      />
 
-      {/* System Mode Icon */}
-      <Laptop
-        aria-hidden="true"
-        className={cn(
-          "h-[1.2rem] w-[1.2rem] transition-all duration-300 ease-in-out text-green-500",
-          currentTheme === "system"
-            ? THEME_CONFIG.system.activeClasses
-            : THEME_CONFIG.system.inactiveClasses,
-        )}
-      />
-
-      {/* Optional visible text label for menus or settings bars */}
-      {showLabel && (
-        <span className="ml-2 font-medium capitalize">
-          {currentConfig.label}
+        {/* Live region for screen readers when theme changes */}
+        <span className="sr-only" aria-live="polite">
+          {currentConfig.label} theme enabled
         </span>
-      )}
-
-      {/* Live region for screen readers when theme changes */}
-      <span className="sr-only" aria-live="polite">
-        {currentConfig.label} theme enabled
-      </span>
-    </Button>
+      </Button>
+    </Tooltip>
   );
 });
 

@@ -1,13 +1,14 @@
 "use client";
 
 import * as React from "react";
+import Tooltip from "./Tooltip";
 import { useState } from "react";
 import { Button } from "./button";
 import { cn } from "@/lib/utils";
 import { Settings, X } from "lucide-react";
 
 export const QuickSettings = React.forwardRef(function QuickSettings(
-  { className, variant, size = "icon", onClick, open, onOpenChange, hideTrigger = false, ...props },
+  { className, variant, size = "icon", onClick, open, onOpenChange, hideTrigger = false, showTooltip = false, ...props },
   ref,
 ) {
   // Open Quick Settings Modal & Active Tabs
@@ -28,27 +29,31 @@ export const QuickSettings = React.forwardRef(function QuickSettings(
 
   return (
     <div>
-      {!hideTrigger && <Button
-        ref={ref}
-        variant={variant}
-        size={size}
-        type="button"
-        aria-label="Open quick settings"
-        onClick={OpenSettings}
-        className={cn(
-          "relative overflow-hidden transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer",
-          className,
-        )}
-        {...props}
-      >
-        {/* Settings */}
-        <Settings
-          aria-hidden="true"
-          className={cn(
-            "h-[1.2rem] w-[1.2rem] transition-all duration-300 ease-in-out",
-          )}
-        />
-      </Button>}
+      {!hideTrigger && (
+        <Tooltip text={showTooltip ? "Quick Settings" : undefined}>
+          <Button
+            ref={ref}
+            variant={variant}
+            size={size}
+            type="button"
+            aria-label="Open quick settings"
+            onClick={OpenSettings}
+            className={cn(
+              "relative overflow-hidden transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer",
+              className,
+            )}
+            {...props}
+          >
+            {/* Settings */}
+            <Settings
+              aria-hidden="true"
+              className={cn(
+                "h-[1.2rem] w-[1.2rem] transition-all duration-300 ease-in-out",
+              )}
+            />
+          </Button>
+        </Tooltip>
+      )}
 
       {modalOpen && (
         <div

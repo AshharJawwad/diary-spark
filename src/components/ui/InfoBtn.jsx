@@ -1,13 +1,14 @@
 "use client";
 
 import * as React from "react";
+import Tooltip from "./Tooltip";
 import { useState } from "react";
 import { Button } from "./button";
 import { cn } from "@/lib/utils";
 import { FaceGrinning, Info, LoaderCircle, X } from "lucide-react";
 
 export const InfoBtn = React.forwardRef(function InfoBtn(
-  { className, variant = "outline", size = "icon", feedbackEndpoint = "/api/feedback", onClick, open, onOpenChange, hideTrigger = false, ...props },
+  { className, variant = "outline", size = "icon", feedbackEndpoint = "/api/feedback", onClick, open, onOpenChange, hideTrigger = false, showTooltip = false, ...props },
   ref,
 ) {
   // Open Modal & Active Tab
@@ -120,26 +121,30 @@ export const InfoBtn = React.forwardRef(function InfoBtn(
 
   return (
     <div>
-      {!hideTrigger && <Button
-        ref={ref}
-        variant={variant}
-        size={size}
-        type="button"
-        aria-label="Open feedback and updates"
-        onClick={openFeedbackNew}
-        className={cn(
-          "relative overflow-hidden transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer",
-          className,
-        )}
-        {...props}
-      >
-        <Info
-          aria-hidden="true"
-          className={cn(
-            "h-[1.2rem] w-[1.2rem] transition-all duration-300 ease-in-out text-gray-500",
-          )}
-        />
-      </Button>}
+      {!hideTrigger && (
+        <Tooltip text={showTooltip ? "Info & Updates" : undefined}>
+          <Button
+            ref={ref}
+            variant={variant}
+            size={size}
+            type="button"
+            aria-label="Open feedback and updates"
+            onClick={openFeedbackNew}
+            className={cn(
+              "relative overflow-hidden transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer",
+              className,
+            )}
+            {...props}
+          >
+            <Info
+              aria-hidden="true"
+              className={cn(
+                "h-[1.2rem] w-[1.2rem] transition-all duration-300 ease-in-out text-gray-500",
+              )}
+            />
+          </Button>
+        </Tooltip>
+      )}
 
       {modalOpen && (
         <div
