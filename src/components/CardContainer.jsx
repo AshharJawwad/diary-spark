@@ -2,6 +2,7 @@ import React from "react";
 import { Button } from "./ui/button";
 import { ChevronRight } from "lucide-react";
 import { BlogCard } from "./ui/BlogCard";
+import Link from "next/link";
 
 export const CardContainer = () => {
   return (
@@ -11,21 +12,25 @@ export const CardContainer = () => {
         <div className="flex justify-between">
           <h3 className="text-2xl font-extrabold font-display">Blogs</h3>
 
+          {/* Base UI's render prop gives the link button styling without nesting interactive elements. */}
           <Button
+            nativeButton={false}
+            render={<Link href="/blog" />}
+            aria-label="View all blogs"
             variant="ghost"
-            className={`w-8 h-8 rounded-full cursor-pointer`}
+            className="w-8 h-8 rounded-full cursor-pointer"
           >
-            <ChevronRight />
+            <ChevronRight aria-hidden="true" />
           </Button>
         </div>
 
         {/* Blog Cards area */}
-        <div className="grid grid-cols-1 grid-rows-4 md:grid-cols-4 md:grid-rows-2 mt-3 p-3 pl-12 md:pl-0 md:gap-3">
-            <BlogCard />
-            <BlogCard />
-            <BlogCard />
-            <BlogCard />
-            <BlogCard />
+        <div className="grid grid-cols-1 grid-rows-4 md:grid-cols-4 md:grid-rows-2 mt-3 p-3 place-items-center md:gap-3">
+          <BlogCard />
+          <BlogCard />
+          <BlogCard />
+          <BlogCard />
+          <BlogCard />
         </div>
       </div>
 
@@ -35,6 +40,9 @@ export const CardContainer = () => {
           <h3 className="text-2xl font-extrabold font-display">Trivias</h3>
 
           <Button
+            nativeButton={false}
+            render={<Link href="/trivia" />}
+            aria-label="View all trivias"
             variant="ghost"
             className={`w-8 h-8 rounded-full cursor-pointer`}
           >
@@ -43,7 +51,7 @@ export const CardContainer = () => {
         </div>
 
         {/* Trivia Cards area */}
-        <div className="grid grid-cols-1 md:grid-cols-4 mt-3 p-3 gap-3"></div>
+        <div className="grid grid-cols-1 md:grid-cols-4 mt-3 p-3 place-items-center gap-3"></div>
       </div>
 
       {/* Quest Section */}
@@ -52,6 +60,9 @@ export const CardContainer = () => {
           <h3 className="text-2xl font-extrabold font-display">Quests</h3>
 
           <Button
+            nativeButton={false}
+            render={<Link href="/quest" />}
+            aria-label="View all quests"
             variant="ghost"
             className={`w-8 h-8 rounded-full cursor-pointer`}
           >
@@ -60,7 +71,7 @@ export const CardContainer = () => {
         </div>
 
         {/* Quest Cards area */}
-        <div className="grid grid-cols-1 md:grid-cols-4 mt-3 p-3 gap-3"></div>
+        <div className="grid grid-cols-1 md:grid-cols-4 mt-3 p-3 place-items-center gap-3"></div>
       </div>
     </div>
   );
