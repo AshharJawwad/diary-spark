@@ -149,7 +149,7 @@ export default function Navbar({ authConfigured = false }) {
   };
 
   return (
-    <nav className="fixed z-10 w-full h-36 md:h-16 items-center">
+    <nav className="fixed inset-x-0 top-0 z-10 h-36 items-center md:h-16">
       <div className="relative flex items-center justify-between lg:justify-around pt-3 pl-3 pb-3 bg-background border-b bg-linear-to-r from-blue-400 to-violet-600">
         {/* Use a smaller logo on phones to leave room for the menu button. */}
         <LogoLink

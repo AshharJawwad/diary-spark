@@ -8,7 +8,7 @@ export const CardContainer = () => {
   return (
     <div className="w-full items-center">
       {/* Blog Section */}
-      <div className="flex flex-col w-full min-h-96 p-5 mt-5 md:w-7xl mx-auto rounded-lg">
+      <div className="flex flex-col w-full min-h-96 p-5 mt-5 max-w-7xl mx-auto rounded-lg">
         <div className="flex justify-between">
           <h3 className="text-2xl font-extrabold font-display">Blogs</h3>
 
@@ -35,7 +35,7 @@ export const CardContainer = () => {
       </div>
 
       {/* Trivia Section */}
-      <div className="flex flex-col w-full min-h-96 p-5 mt-5 md:w-7xl mx-auto rounded-lg">
+      <div className="flex flex-col w-full min-h-96 p-5 mt-5 max-w-7xl mx-auto rounded-lg">
         <div className="flex justify-between">
           <h3 className="text-2xl font-extrabold font-display">Trivias</h3>
 
@@ -55,7 +55,7 @@ export const CardContainer = () => {
       </div>
 
       {/* Quest Section */}
-      <div className="flex flex-col w-full min-h-96 p-5 mt-5 md:w-7xl mx-auto rounded-lg">
+      <div className="flex flex-col w-full min-h-96 p-5 mt-5 max-w-7xl mx-auto rounded-lg">
         <div className="flex justify-between">
           <h3 className="text-2xl font-extrabold font-display">Quests</h3>
 

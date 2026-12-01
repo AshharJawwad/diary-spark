@@ -4,13 +4,13 @@ import React from "react";
 
 export default function Footer() {
   return (
-    <footer className="md:w-full min-h-76 mx-auto p-4 bg-muted">
-      <div className="grid grid-cols-2 lg:grid-cols-4 px-12 py-8 pb-16 gap-x-40 md:gap-x-56 justify-around border-b">
+    <footer className="mx-auto min-h-76 w-full bg-muted p-4">
+      <div className="grid grid-cols-2 justify-around gap-x-4 border-b px-4 pt-8 pb-16 md:gap-x-8 lg:grid-cols-4 lg:gap-x-56 lg:px-12">
         <div className="flex flex-col space-y-1 md:ml-16">
-          <LogoLink width={1152} height={96} className="h-24 w-6xl rounded-lg" />
+          <LogoLink width={1152} height={96} className="h-auto w-6xl rounded-lg md:h-24" />
           <span className="text-lg font-base font-body">All the logos are the &copy; Copyrigth of the DiarySpark</span>
         </div>
-        <div className="flex flex-col gap-y-1.5 space-x-36 mb-6">
+        <div className="mb-6 flex flex-col gap-y-1.5 lg:space-x-36">
           <h5 className="text-xl font-bold font-display">Main</h5>
           <Link href="/blog" className="text-lg font-medium font-body">
             Blog
@@ -25,7 +25,7 @@ export default function Footer() {
             Hubb
           </Link>
         </div>
-        <div className="flex flex-col gap-y-1.5 space-x-36 mb-6">
+        <div className="mb-6 flex flex-col gap-y-1.5 lg:space-x-36">
           <h5 className="text-xl font-bold font-display">Legal</h5>
           <Link href="/privacy" className="text-lg font-medium font-body">
             Privacy
@@ -37,7 +37,7 @@ export default function Footer() {
             Cookies
           </Link>
         </div>
-        <div className="flex flex-col gap-y-1.5 space-x-36 mb-6">
+        <div className="mb-6 flex flex-col gap-y-1.5 lg:space-x-36">
           <h5 className="text-xl font-bold font-display">Company</h5>
           <Link href="/about" className="text-lg font-medium font-body">
             About
