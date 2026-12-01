@@ -4,11 +4,17 @@ import React from "react";
 
 export default function Footer() {
   return (
-    <footer className="mx-auto min-h-76 w-full bg-muted p-4">
+    <footer className="mx-auto min-h-76 w-full bg-muted dark:bg-muted-foreground p-4 bottom-0">
       <div className="grid grid-cols-2 justify-around gap-x-4 border-b px-4 pt-8 pb-16 md:gap-x-8 lg:grid-cols-4 lg:gap-x-56 lg:px-12">
         <div className="flex flex-col space-y-1 md:ml-16">
-          <LogoLink width={1152} height={96} className="h-auto w-6xl rounded-lg md:h-24" />
-          <span className="text-lg font-base font-body">All the logos are the &copy; Copyrigth of the DiarySpark</span>
+          <LogoLink
+            width={1152}
+            height={96}
+            className="h-auto w-6xl rounded-lg md:h-24"
+          />
+          <span className="text-lg font-base font-body">
+            All the logos are the &copy; Copyrigth of the DiarySpark
+          </span>
         </div>
         <div className="mb-6 flex flex-col gap-y-1.5 lg:space-x-36">
           <h5 className="text-xl font-bold font-display">Main</h5>
@@ -50,7 +56,9 @@ export default function Footer() {
           </Link>
         </div>
       </div>
-      <div className="w-full h-5 p-4 justify-center items-center text-center text-sm">&copy; 2026 DiarySpark. All rights reserved.</div>
+      <div className="w-full h-5 p-4 justify-center items-center text-center text-sm">
+        &copy; 2026 DiarySpark. All rights reserved.
+      </div>
     </footer>
   );
 }

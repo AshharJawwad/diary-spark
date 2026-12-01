@@ -33,7 +33,7 @@ export default function DropDownBtn({
           <Select.Value placeholder={placeholder} className="min-w-0 wrap-anywhere" />
           <ChevronDown
             aria-hidden="true"
-            className="size-4 shrink-0 text-muted-foreground dark:text-white"
+            className="size-5 shrink-0 text-muted-foreground dark:text-white"
           />
         </Select.Trigger>
 

@@ -116,7 +116,7 @@ export default function Navbar({ authConfigured = false }) {
         variant="outline"
         nativeButton={false}
         render={<Link href="/register" prefetch={true} />}
-        className="rounded-full px-5 py-1.5 text-center font-semibold"
+        className="rounded-full px-5 py-1.5 text-center font-semibold hover:bg-gray-300"
       >
         Register
       </Button>
@@ -214,7 +214,7 @@ export default function Navbar({ authConfigured = false }) {
             <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
               <SheetTrigger
                 render={
-                  <Button variant="outline" className="cursor-pointer">
+                  <Button variant="outline" className="aria-expanded:bg-none bg-input/30 hover:bg-input/30 border-input text-white cursor-pointer">
                     <Menu />
                   </Button>
                 }
