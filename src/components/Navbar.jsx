@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "./ui/button";
@@ -13,7 +19,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { Info, Menu, Settings } from "lucide-react";
+import { Info, Menu, Settings, Zap } from "lucide-react";
 import { ModeToggle } from "./ui/ModeBtn";
 import { QuickSettings } from "./ui/QuickSettings";
 import { InfoBtn } from "./ui/InfoBtn";
@@ -98,12 +104,13 @@ export default function Navbar({ authConfigured = false }) {
   );
   const accountLink =
     registrationStatus === "registered" ? (
-      <Link
-        href="/login"
-        className="rounded-full bg-primary px-5 py-1.5 text-center font-semibold text-primary-foreground"
+      <Button
+        nativeButton={false}
+        render={<Link href="/login" prefetch={true} />}
+        className="rounded-full px-5 py-1.5 text-center font-semibold"
       >
         Login
-      </Link>
+      </Button>
     ) : (
       <Button
         variant="outline"
@@ -143,9 +150,13 @@ export default function Navbar({ authConfigured = false }) {
 
   return (
     <nav className="fixed z-10 w-full h-36 md:h-16 items-center">
-      <div className="relative flex items-center justify-between lg:justify-around pt-3 pl-3 pb-3 bg-background border-b bg-linear-to-r from-blue-400 to-primary">
+      <div className="relative flex items-center justify-between lg:justify-around pt-3 pl-3 pb-3 bg-background border-b bg-linear-to-r from-blue-400 to-violet-600">
         {/* Use a smaller logo on phones to leave room for the menu button. */}
-        <LogoLink width={320} height={52} className="h-10 w-60 md:h-13 md:w-80" />
+        <LogoLink
+          width={320}
+          height={52}
+          className="h-10 w-60 md:h-13 md:w-80"
+        />
 
         <ul className="hidden lg:flex items-center text-lg gap-8 font-semibold">
           <Link
@@ -187,8 +198,9 @@ export default function Navbar({ authConfigured = false }) {
 
         <div className="flex gap-3 mr-4">
           <div className="hidden md:flex items-center space-x-3">
-            <Button className="px-4 py-1.5 w-32 h-9 font-semibold border rounded-full text-lg text-center cursor-pointer">
-              Subscribe
+            <Button className="px-2 py-1.5 w-25 h-9 font-semibold border rounded-full text-lg text-center cursor-pointer">
+              <Zap className="h-5 w-5 text-yellow-500 fill-yellow-500" />
+              Spark
             </Button>
             {authConfigured ? (
               <NavbarAccount>{accountLink}</NavbarAccount>
