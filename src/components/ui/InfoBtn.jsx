@@ -8,7 +8,18 @@ import { cn } from "@/lib/utils";
 import { FaceGrinning, Info, LoaderCircle, X } from "lucide-react";
 
 export const InfoBtn = React.forwardRef(function InfoBtn(
-  { className, variant = "outline", size = "icon", feedbackEndpoint = "/api/feedback", onClick, open, onOpenChange, hideTrigger = false, showTooltip = false, ...props },
+  {
+    className,
+    variant = "outline",
+    size = "icon",
+    feedbackEndpoint = "/api/feedback",
+    onClick,
+    open,
+    onOpenChange,
+    hideTrigger = false,
+    showTooltip = false,
+    ...props
+  },
   ref,
 ) {
   // Open Modal & Active Tab
@@ -62,13 +73,19 @@ export const InfoBtn = React.forwardRef(function InfoBtn(
 
       if (!response.ok) {
         const result = await response.json().catch(() => ({}));
-        throw new Error(result.error || "Something went wrong. Please try again.");
+        throw new Error(
+          result.error || "Something went wrong. Please try again.",
+        );
       }
 
       setSubmitted(true);
       setFormData({ name: "", email: "", message: "" });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.",
+      );
     } finally {
       setSubmitting(false);
     }
@@ -172,7 +189,7 @@ export const InfoBtn = React.forwardRef(function InfoBtn(
               </button>
             </div>
 
-            <div className="flex flex-col w-full h-195 md:h-134 border rounded-lg">
+            <div className="flex flex-col w-full h-195 md:h-133 border rounded-lg">
               {/* Feedback and Updates tabs */}
               <div className="flex w-full h-10 md:h-10 items-start rounded-t-lg border-b px-2 pt-1.5 gap-x-1">
                 <button
@@ -193,7 +210,7 @@ export const InfoBtn = React.forwardRef(function InfoBtn(
               <div>
                 {/* Feedback Area */}
                 {active === "Feedback" && (
-                  <div className="dark:bg-muted-foreground p-3 w-full min-h-185.5 md:h-119.5 rounded-b-lg overflow-hidden overflow-y-scroll no-scrollbar">
+                  <div className="dark:bg-muted-foreground p-3 w-full min-h-185.5 md:min-h-122.5 rounded-b-lg overflow-hidden overflow-y-scroll no-scrollbar">
                     <h3 className="text-2xl font-display font-semibold">
                       Feedback
                     </h3>
@@ -298,7 +315,7 @@ export const InfoBtn = React.forwardRef(function InfoBtn(
 
                 {/* New Updates Area */}
                 {active === "Updates" && (
-                  <div className="dark:bg-muted-foreground p-3 w-full min-h-185.5 md:min-h-119.5 rounded-b-lg overflow-hidden overflow-y-scroll no-scrollbar"></div>
+                  <div className="dark:bg-muted-foreground p-3 w-full min-h-185.5 md:min-h-122.5 rounded-b-lg overflow-hidden overflow-y-scroll no-scrollbar"></div>
                 )}
               </div>
             </div>

@@ -82,7 +82,7 @@ export const QuickSettings = React.forwardRef(function QuickSettings(
             </div>
 
             {/* Settings Area */}
-            <div className="flex flex-col w-full h-195 md:h-134 border rounded-lg">
+            <div className="flex flex-col w-full h-135 md:h-133 border rounded-lg">
               {/* Quick Settings Tabs */}
               <div className="flex w-full h-10 md:h-10 items-start rounded-t-lg border-b px-4 pt-1.5 gap-x-1">
                 <button
@@ -109,7 +109,7 @@ export const QuickSettings = React.forwardRef(function QuickSettings(
               <div>
                 {/* General Settings */}
                 {active === "General" && (
-                  <div className="dark:bg-muted-foreground p-3 w-full min-h-185.5 md:min-h-123.5 rounded-b-lg overflow-hidden overflow-y-scroll no-scrollbar">
+                  <div className="dark:bg-muted-foreground p-3 w-full min-h-185.5 md:min-h-122.5 rounded-b-lg overflow-hidden overflow-y-scroll no-scrollbar">
                     <div className="flex items-center justify-between px-1">
                       <div className="flex flex-col space-y-1.5">
                         <h3 className="text-xl font-bold font-display">
@@ -125,7 +125,7 @@ export const QuickSettings = React.forwardRef(function QuickSettings(
 
                 {/* Intelligence Settings */}
                 {active === "Intelligence" && (
-                  <div className="dark:bg-muted-foreground p-3 w-full min-h-185.5 md:min-h-123.5 rounded-b-lg overflow-hidden overflow-y-scroll no-scrollbar">
+                  <div className="dark:bg-muted-foreground p-3 w-full min-h-185.5 md:min-h-122.5 rounded-b-lg overflow-hidden overflow-y-scroll no-scrollbar">
                     <div className="flex items-center justify-between px-1">
                       <div className="flex flex-col space-y-1.5">
                         <h3 className="text-xl font-bold font-display">
@@ -141,7 +141,7 @@ export const QuickSettings = React.forwardRef(function QuickSettings(
 
                 {/* Notification Settings */}
                 {active === "Notification" && (
-                  <div className="dark:bg-muted-foreground p-3 w-full min-h-185.5 md:min-h-123.5 rounded-b-lg overflow-hidden overflow-y-scroll no-scrollbar">
+                  <div className="dark:bg-muted-foreground p-3 w-full min-h-185.5 md:min-h-122.5 rounded-b-lg overflow-hidden overflow-y-scroll no-scrollbar">
                     <div className="flex items-center justify-between px-1">
                       <div className="flex flex-col space-y-1.5">
                         <h3 className="text-xl font-bold font-display">

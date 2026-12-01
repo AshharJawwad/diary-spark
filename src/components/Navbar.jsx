@@ -198,7 +198,7 @@ export default function Navbar({ authConfigured = false }) {
 
         <div className="flex gap-3 mr-4">
           <div className="hidden md:flex items-center space-x-3">
-            <Button className="px-2 py-1.5 w-25 h-9 font-semibold border rounded-full text-lg text-center cursor-pointer">
+            <Button className="px-3 py-1.5 w-25 h-9 font-semibold border rounded-full text-lg text-center cursor-pointer">
               <Zap className="h-5 w-5 text-yellow-500 fill-yellow-500" />
               Spark
             </Button>
