@@ -28,7 +28,7 @@ export default function Hero() {
           <div
             key={name}
             inert={index !== activeIndex}
-            className={`relative col-start-1 row-start-1 grid min-h-88 overflow-hidden rounded-3xl border border-border bg-background lg:min-h-0 lg:grid-cols-2 lg:bg-transparent lg:bg-linear-to-br ${tint} to-background ${index === activeIndex ? "" : "invisible"}`}
+            className={`relative col-start-1 row-start-1 grid h-135 overflow-hidden rounded-3xl border border-border bg-background lg:min-h-112 lg:grid-cols-2 lg:bg-transparent lg:bg-linear-to-br ${tint} to-background ${index === activeIndex ? "" : "invisible"}`}
           >
             {/* Keep more contrast behind the text and let the photo show through on the right. */}
             <div aria-hidden="true" className="absolute inset-0 z-1 bg-linear-to-r from-background/95 via-background/75 to-background/55 dark:from-background/90 dark:via-background/70 dark:to-background/60 lg:hidden" />
@@ -47,13 +47,16 @@ export default function Hero() {
               </Link>
             </div>
 
-            {/* Fill the mobile slide with the photo and keep a separate photo column on desktop. */}
-            <Image
-              src={image}
-              alt=""
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover blur-[1px] lg:static lg:h-auto lg:self-center lg:rounded-l-3xl lg:object-contain lg:blur-none"
-            />
+            {/* Let the photo fill the slide on mobile and the full-height right column on desktop. */}
+            <div className="pointer-events-none absolute inset-0 overflow-hidden lg:relative lg:rounded-l-3xl">
+              <Image
+                src={image}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover blur-[1px] lg:blur-none"
+              />
+            </div>
           </div>
         ))}
       </div>
