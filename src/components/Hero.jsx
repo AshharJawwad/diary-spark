@@ -28,7 +28,7 @@ export default function Hero() {
           <div
             key={name}
             inert={index !== activeIndex}
-            className={`relative col-start-1 row-start-1 grid h-135 overflow-hidden rounded-3xl border border-border bg-background lg:min-h-112 lg:grid-cols-2 lg:bg-transparent lg:bg-linear-to-br ${tint} to-background ${index === activeIndex ? "" : "invisible"}`}
+            className={`relative col-start-1 row-start-1 grid min-h-88 overflow-hidden rounded-3xl border border-border bg-background lg:min-h-135 lg:grid-cols-2 lg:bg-transparent lg:bg-linear-to-br ${tint} to-background ${index === activeIndex ? "" : "invisible"}`}
           >
             {/* Keep more contrast behind the text and let the photo show through on the right. */}
             <div aria-hidden="true" className="absolute inset-0 z-1 bg-linear-to-r from-background/95 via-background/75 to-background/55 dark:from-background/90 dark:via-background/70 dark:to-background/60 lg:hidden" />
